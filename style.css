@@ -10,7 +10,7 @@ html {
 }
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: "Questrial", sans-serif;
     background-color: #fff8fc;
     color: #554653;
     line-height: 1.7;
@@ -204,6 +204,42 @@ th, td {
     color: #967ba7;
     margin-bottom: 8px;
 }
+
+.proyek {
+    padding: 50px 8%;
+}
+
+.proyek h2 {
+    margin-bottom: 35px;
+    color: #ca79a0;
+}
+.proyek article {
+     background-color: white;
+    padding: 22px;
+    margin-bottom: 18px;
+    border-radius: 18px;
+    border-left: 5px solid #dba0c2;
+    box-shadow: 0 5px 15px #f0e2ed;
+}
+
+.proyek a {
+    color: #c8749b;
+    padding: 15px;
+    border-color: #927ca7;
+}
+
+.p
+royek a:hover {
+    color: #59455b;
+    transition: 0.3s;
+}
+
+.proyek-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
 
 /* CONTACT */
 .contact {
