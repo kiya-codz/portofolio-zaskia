@@ -1,4 +1,4 @@
-// DARK MODE
+
 const themeToggle = document.querySelector("#theme-toggle");
 
 if (themeToggle) {
@@ -46,3 +46,63 @@ if (contactForm && nameInput && emailInput && messageInput && successMessage) {
     });
 
 }
+
+
+
+
+
+
+async function getUsers() {
+    const loadingMessage = document.getElementById("loading-message");
+    const errorMessage = document.getElementById("error-message");
+    const userContainer = document.getElementById("user-container");
+
+    // Periksa elemen HTML
+    if (!loadingMessage || !errorMessage || !userContainer) {
+        alert(
+            "ID HTML tidak cocok!\n" +
+            "Loading: " + !!loadingMessage + "\n" +
+            "Error: " + !!errorMessage + "\n" +
+            "Container: " + !!userContainer
+        );
+        return;
+    }
+
+    try {
+        loadingMessage.textContent = "Menghubungkan ke API...";
+        errorMessage.textContent = "";
+
+        const response = await fetch(
+            "https://jsonplaceholder.typicode.com/users"
+        );
+
+        if (!response.ok) {
+            throw new Error("HTTP Error: " + response.status);
+        }
+
+        const users = await response.json();
+
+        userContainer.innerHTML = "";
+
+        users.forEach(function(user) {
+            userContainer.innerHTML += `
+                <div class="user-card">
+                    <div class="user-avatar">👤</div>
+                    <h3>${user.name}</h3>
+                    <p><strong>Username:</strong> ${user.username}</p>
+                    <p><strong>Email:</strong> ${user.email}</p>
+                    <p><strong>Company:</strong> ${user.company.name}</p>
+                    <p><strong>Website:</strong> ${user.website}</p>
+                </div>
+            `;
+        });
+
+        loadingMessage.textContent = "Berhasil memuat " + users.length + " pengguna!";
+
+    } catch (error) {
+        loadingMessage.textContent = "";
+        errorMessage.textContent = "Gagal memuat data: " + error.message;
+    }
+}
+
+getUsers();

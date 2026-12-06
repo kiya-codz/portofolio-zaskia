@@ -448,3 +448,82 @@ table,
 footer {
     transition: background-color 0.3s ease, color 0.3s ease;
 }
+
+
+/* USER DIRECTORY API */
+
+.api-users {
+    padding: 80px 10%;
+    background: var(--section-color);
+    color: var(--text-color);
+    text-align: center;
+}
+
+.api-users h2 {
+    margin-bottom: 15px;
+    color: var(--heading-color);
+}
+
+.api-description {
+    margin-bottom: 30px;
+}
+
+.user-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.user-card {
+    background: var(--card-color);
+    color: var(--text-color);
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    text-align: left;
+    transition: 0.3s ease;
+}
+
+.user-card:hover {
+    transform: translateY(-7px);
+}
+
+.user-avatar {
+    font-size: 40px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.user-card h3 {
+    color: var(--heading-color);
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.user-card p {
+    font-size: 14px;
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+}
+
+#loading-message {
+    margin: 25px 0;
+}
+
+#error-message {
+    color: #e05252;
+    margin-top: 20px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+    .api-users {
+        padding: 60px 6%;
+    }
+
+    .user-container {
+        grid-template-columns: 1fr;
+    }
+}
